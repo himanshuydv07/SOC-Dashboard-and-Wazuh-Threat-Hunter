@@ -1,0 +1,4 @@
+Python 3.12.3 on Linux x86_64  |  100 proposals, mock n8n on localhost, simulated firewall
+proposal + DB + notify (total) : mean    1.58 ms | p95    1.70 ms | max    5.45 ms
+  of which n8n webhook round-trip: mean    1.06 ms | p95    1.00 ms
+approve -> (simulated) block + DB : mean    0.08 ms | p95    0.11 ms | max    0.25 ms

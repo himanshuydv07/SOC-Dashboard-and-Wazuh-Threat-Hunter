@@ -1,0 +1,19 @@
+# n8n (workflow automation) for the SOAR layer.  Start:  docker compose up -d   -> http://localhost:5678
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"          # reachable from this PC only
+    environment:
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - TZ=Asia/Kolkata
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+    volumes:
+      - n8n_data:/home/node/.n8n        # keeps workflows, credentials and the owner account
+volumes:
+  n8n_data:

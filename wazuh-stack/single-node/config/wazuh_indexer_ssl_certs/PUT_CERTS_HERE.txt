@@ -1,0 +1,1 @@
+Certificates are generated on YOUR machine (private keys are never shipped). Run:  docker compose -f generate-indexer-certs.yml run --rm generator

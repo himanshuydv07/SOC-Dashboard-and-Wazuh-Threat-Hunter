@@ -1,0 +1,51 @@
+{
+  "name": "Wazuh SOAR - Alert E-mail (Phase 2)",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "wazuh-alerts", "responseMode": "responseNode", "options": {} },
+      "id": "a1f0c0de-0001-4a00-9000-000000000001",
+      "name": "Wazuh Alert Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "wazuh-alerts"
+    },
+    {
+      "parameters": {
+        "fromEmail": "Wazuh SOAR <YOUR_GMAIL_ADDRESS@gmail.com>",
+        "toEmail": "={{ $json.body.to }}",
+        "subject": "={{ $json.body.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.body.html }}",
+        "options": {}
+      },
+      "id": "a1f0c0de-0002-4a00-9000-000000000002",
+      "name": "Send Alert E-mail",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [500, 300],
+      "credentials": { "smtp": { "id": "REPLACE_AFTER_IMPORT", "name": "SMTP account" } }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'sent', action_id: $('Wazuh Alert Webhook').item.json.body.action_id }) }}",
+        "options": {}
+      },
+      "id": "a1f0c0de-0003-4a00-9000-000000000003",
+      "name": "Respond to Wazuh Threat Hunter",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Wazuh Alert Webhook": { "main": [[{ "node": "Send Alert E-mail", "type": "main", "index": 0 }]] },
+    "Send Alert E-mail": { "main": [[{ "node": "Respond to Wazuh Threat Hunter", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "1",
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}
